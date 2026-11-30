@@ -531,7 +531,7 @@ function dtrRepeatGuard($date, $nowTs, $sched, $row, $prevRow, $prevDate)
         return null;
     }
 
-    return dtrReject('DUPLICATE_SCAN', $basisDate, '', 'Repeat scan within '.DTR_REPEAT_GUARD_SECONDS.' seconds of the last recorded scan');
+    return dtrReject('DUPLICATE_SCAN', $basisDate, '', 'Repeat scan within '.intdiv(DTR_REPEAT_GUARD_SECONDS, 60).' minutes of the last recorded scan');
 }
 
 // Timestamp of the latest real scan stored on a row (an overnight
